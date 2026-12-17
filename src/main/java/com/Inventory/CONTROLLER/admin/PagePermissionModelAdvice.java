@@ -66,7 +66,7 @@ public class PagePermissionModelAdvice {
 
     private Map<String, List<PageCatalogEntry>> groupNavigationPages(List<PageCatalogEntry> pages) {
         Map<String, List<PageCatalogEntry>> grouped = new LinkedHashMap<>();
-        for (String name : List.of("Indent Records", "Stock Dispersal", "Purchase Execution", "Dining Hall Operations", "Analytics Hub", "System Masters", "Other")) {
+        for (String name : List.of("Indent Records", "Stock Dispersal", "Purchase Execution", "Dining Hall Operations", "Analytics Hub", "Finance", "System Masters", "Other")) {
             grouped.put(name, new ArrayList<>());
         }
         for (PageCatalogEntry page : pages) {
@@ -83,6 +83,7 @@ public class PagePermissionModelAdvice {
         if (path.startsWith("/purchase-orders") || path.startsWith("/grn")) return "Purchase Execution";
         if (path.startsWith("/dining-hall")) return "Dining Hall Operations";
         if (path.startsWith("/stock")) return "Analytics Hub";
+        if (path.startsWith("/expenses")) return "Finance";
         if (path.startsWith("/admin")) return "System Masters";
         return "Other";
     }
@@ -94,6 +95,7 @@ public class PagePermissionModelAdvice {
         icons.put("Purchase Execution", "▣");
         icons.put("Dining Hall Operations", "♨");
         icons.put("Analytics Hub", "▥");
+        icons.put("Finance", "₹");
         icons.put("System Masters", "⚙");
         icons.put("Other", "•");
         return icons;
